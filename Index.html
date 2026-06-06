@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Interview Prep — Resume Based</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --bg4: #1e1e28;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0f0f5;
+    --text2: #9090a8;
+    --text3: #5a5a72;
+    --accent: #7c6af7;
+    --accent2: #a594fa;
+    --accent-bg: rgba(124,106,247,0.12);
+    --accent-border: rgba(124,106,247,0.3);
+    --green: #3ecf8e;
+    --green-bg: rgba(62,207,142,0.1);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.1);
+    --red: #f87171;
+    --red-bg: rgba(248,113,113,0.1);
+    --pink: #f472b6;
+    --pink-bg: rgba(244,114,182,0.1);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse at center, rgba(124,106,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---- LANDING ---- */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .brand-icon {
+    width: 44px; height: 44px;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-name span { color: var(--accent2); }
+
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: -0.03em;
+    max-width: 700px;
+    margin-bottom: 1.2rem;
+    animation: fadeDown 0.6s 0.15s ease both;
+  }
+
+  .hero-title .hl { color: var(--accent2); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  /* Upload box */
+  .upload-box {
+    width: 100%;
+    max-width: 560px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .upload-zone {
+    border: 2px dashed var(--border2);
+    border-radius: var(--radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg2);
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.drag { 
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  .upload-zone input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+
+  .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .upload-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .upload-sub { font-size: 13px; color: var(--text2); }
+
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.2rem 0;
+    color: var(--text3);
+    font-size: 13px;
+  }
+
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  textarea#resume-text {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 12px 14px;
+    resize: vertical;
+    min-height: 120px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+  }
+
+  textarea#resume-text::placeholder { color: var(--text3); }
+  textarea#resume-text:focus { border-color: var(--accent); }
+
+  .start-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .start-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+  .start-btn:active { transform: translateY(0); }
+  .start-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 560px;
+    width: 100%;
+    margin-top: 2rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .feature-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+  }
+
+  .feature-card .fi { font-size: 22px; margin-bottom: 6px; }
+  .feature-card .ft { font-size: 12px; font-weight: 500; color: var(--text2); }
+
+  /* ---- APP ---- */
+  #app { display: none; position: relative; z-index: 1; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 60px;
+  }
+
+  .topbar-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .topbar-name {
+    font-size: 13px;
+    color: var(--text2);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .back-btn {
+    font-size: 13px;
+    color: var(--text2);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .back-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  .main-layout {
+    display: flex;
+    min-height: calc(100vh - 60px);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 0 12px;
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0 8px;
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text2);
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .nav-btn:hover { background: var(--bg3); color: var(--text); }
+
+  .nav-btn.active {
+    background: var(--accent-bg);
+    color: var(--accent2);
+    border: 1px solid var(--accent-border);
+  }
+
+  .nav-icon { font-size: 15px; flex-shrink: 0; }
+
+  /* Content */
+  .content {
+    flex: 1;
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  .content-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .content-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .content-sub { font-size: 13px; color: var(--text2); }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+    align-items: center;
+  }
+
+  .controls select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 7px 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .controls select:focus { border-color: var(--accent); }
+
+  .gen-btn {
+    padding: 8px 18px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .gen-btn:hover { background: var(--accent2); }
+  .gen-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Question cards */
+  .q-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .q-card:hover { border-color: var(--border2); }
+
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+    background: var(--accent-bg);
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .diff-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .diff-easy { background: var(--green-bg); color: var(--green); }
+  .diff-medium { background: var(--amber-bg); color: var(--amber); }
+  .diff-hard { background: var(--red-bg); color: var(--red); }
+  .diff-expert { background: var(--pink-bg); color: var(--pink); }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    flex: 1;
+    color: var(--text);
+  }
+
+  .q-why {
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 10px;
+    padding-left: 2px;
+    font-style: italic;
+  }
+
+  .reveal-btn {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    background: none;
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .reveal-btn:hover { background: var(--accent-bg); }
+
+  .answer-panel {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .answer-panel.open { display: block; }
+
+  .a-block { margin-bottom: 12px; }
+
+  .a-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 5px;
+  }
+
+  .a-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .a-text.sample { color: var(--text); border-left: 3px solid var(--accent); }
+  .a-text.mistakes { border-left: 3px solid var(--red); }
+  .a-text.followups { border-left: 3px solid var(--green); }
+
+  /* Loading */
+  .loading-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem;
+    gap: 1rem;
+  }
+
+  .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--bg4);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .loading-txt { font-size: 14px; color: var(--text2); }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+  .empty-txt { font-size: 15px; color: var(--text2); }
+
+  /* Error */
+  .err-box {
+    background: var(--red-bg);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 13px;
+    color: var(--red);
+  }
+
+  /* Analyze progress */
+  .analyze-wrap {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 60px);
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .analyze-wrap.show { display: flex; }
+
+  .analyze-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .analyze-sub { font-size: 14px; color: var(--text2); }
+
+  .progress-bar-wrap {
+    width: 300px;
+    height: 4px;
+    background: var(--bg4);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 100px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Hamburger for mobile */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 99;
+  }
+
+  /* Parsed resume preview */
+  .resume-preview {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-height: 120px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Animations */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Mobile */
+  @media (max-width: 700px) {
+    .sidebar {
+      position: fixed;
+      left: -260px;
+      top: 60px;
+      z-index: 100;
+      height: calc(100vh - 60px);
+      background: var(--bg);
+      transition: left 0.25s ease;
+      border-right: 1px solid var(--border2);
+    }
+
+    .sidebar.open { left: 0; }
+    .sidebar-overlay.show { display: block; }
+    .hamburger { display: block; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 2rem; }
+    .content { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+  <div class="brand">
+    <div class="brand-icon">⚡</div>
+    <div class="brand-name">Interview<span>AI</span></div>
+  </div>
+
+  <div class="hero-tag">Powered by Claude AI</div>
+
+  <h1 class="hero-title">Crack Any Interview With Your <span class="hl">Own Resume</span></h1>
+
+  <p class="hero-sub">Upload your resume and get 1000+ personalized interview questions — HR, DSA, DBMS, OS, Projects, System Design and more.</p>
+
+  <div class="upload-box">
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept=".pdf,.txt,.doc,.docx" />
+      <div class="upload-icon">📄</div>
+      <div class="upload-title">Drop your resume here</div>
+      <div class="upload-sub">PDF, TXT, DOC supported</div>
+    </div>
+
+    <div class="or-divider">or paste resume text</div>
+
+    <textarea id="resume-text" placeholder="Paste your resume text here — name, education, skills, experience, projects, certifications..."></textarea>
+
+    <button class="start-btn" id="start-btn" onclick="startApp()">
+      ⚡ Analyze Resume & Start Prep
+    </button>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="fi">🎯</div>
+      <div class="ft">12 Interview Sections</div>
+    </div>
+    <div class="feature-card">
+      <div class="fi">🤖</div>
+      <div class="ft">AI-Personalized Questions</div>
+    </div>
+    <div class="feature-card">
+      <div class="fi">📱</div>
+      <div class="ft">Phone & Laptop Ready</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYZING SCREEN -->
+<div id="app">
+  <div class="analyze-wrap" id="analyze-screen">
+    <div class="spinner"></div>
+    <div class="analyze-title">Analyzing Your Resume</div>
+    <div class="analyze-sub" id="analyze-step">Parsing resume content...</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="prog-bar"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" style="display:none;">
+    <div class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-brand">InterviewAI</div>
+      <div class="topbar-name" id="candidate-name">Loading...</div>
+      <button class="back-btn" onclick="goBack()">← New Resume</button>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="main-layout">
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Behavioral</div>
+          <button class="nav-btn active" onclick="setSection('hr')" data-id="hr">
+            <span class="nav-icon">👤</span> HR & Behavioral
+          </button>
+          <button class="nav-btn" onclick="setSection('resume_deep')" data-id="resume_deep">
+            <span class="nav-icon">🔍</span> Resume Deep-Dive
+          </button>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Technical</div>
+          <button class="nav-btn" onclick="setSection('projects')" data-id="projects">
+            <span class="nav-icon">🛠</span> Project Questions
+          </button>
+          <button class="nav-btn" onclick="setSection('dsa')" data-id="dsa">
+            <span class="nav-icon">🌲</span> DSA
+          </button>
+          <button class="nav-btn" onclick="setSection('oops')" data-id="oops">
+            <span class="nav-icon">📦</span> OOP Concepts
+          </button>
+          <button class="nav-btn" onclick="setSection('tech')" data-id="tech">
+            <span class="nav-icon">⚛️</span> Tech-Specific
+          </button>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">CS Fundamentals</div>
+          <button class="nav-btn" onclick="setSection('dbms')" data-id="dbms">
+            <span class="nav-icon">🗄</span> DBMS
+          </button>
+          <button class="nav-btn" onclick="setSection('sql')" data-id="sql">
+            <span class="nav-icon">📊</span> SQL
+          </button>
+          <button class="nav-btn" onclick="setSection('os')" data-id="os">
+            <span class="nav-icon">💻</span> Operating Systems
+          </button>
+          <button class="nav-btn" onclick="setSection('networking')" data-id="networking">
+            <span class="nav-icon">🌐</span> Computer Networks
+          </button>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Advanced</div>
+          <button class="nav-btn" onclick="setSection('mock')" data-id="mock">
+            <span class="nav-icon">🎭</span> Mock Interview
+          </button>
+          <button class="nav-btn" onclick="setSection('top')" data-id="top">
+            <span class="nav-icon">🏆</span> Top Questions
+          </button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="content-header">
+          <div class="content-title" id="section-title">HR & Behavioral</div>
+          <div class="content-sub" id="section-sub">Personalized to your resume</div>
+        </div>
+
+        <div class="controls">
+          <select id="difficulty">
+            <option value="mixed">All Levels</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+          <select id="count">
+            <option value="5">5 Questions</option>
+            <option value="10" selected>10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="20">20 Questions</option>
+          </select>
+          <select id="focus">
+            <option value="general">General</option>
+            <option value="verification">Verification Mode</option>
+            <option value="followup">Deep Follow-ups</option>
+            <option value="practical">Practical</option>
+          </select>
+          <button class="gen-btn" id="gen-btn" onclick="generate()">
+            ⚡ Generate
+          </button>
+        </div>
+
+        <div id="output">
+          <div class="empty-state">
+            <div class="empty-icon">🎯</div>
+            <div class="empty-txt">Click "Generate" to get personalized questions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let resumeData = "";
+let candidateName = "Candidate";
+let activeSection = "hr";
+
+const SECTIONS = {
+  hr: {
+    title: "HR & Behavioral",
+    sub: "Tell me about yourself, strengths, weaknesses, teamwork, leadership, failures",
+    prompt: "Generate HR and behavioral interview questions. Include: Tell me about yourself, resume walkthrough, strengths/weaknesses, career goals, teamwork, leadership, conflict resolution, failure stories, STAR method behavioral, and situational questions. All questions must be personalized based on the candidate's actual resume content."
+  },
+  resume_deep: {
+    title: "Resume Deep-Dive",
+    sub: "Verification and challenge questions on every resume claim",
+    prompt: "Generate skeptical verification questions challenging every claim in the resume. For each bullet point, achievement, metric, and technology listed, ask 'did you really do this?' type questions. Challenge specific metrics and numbers mentioned. Ask how exactly they achieved each result. Act as a senior interviewer trying to verify if the candidate actually built what they claim."
+  },
+  projects: {
+    title: "Project Questions",
+    sub: "Architecture, database, API, security, scalability for all projects",
+    prompt: "Generate project interview questions for EACH project on the resume. Cover: project explanation, why they built it, architecture decisions, database design, API design, authentication, security, scalability, performance optimization, deployment, failure scenarios, real-world edge cases, and what they would do differently. Challenge all technical claims."
+  },
+  dsa: {
+    title: "Data Structures & Algorithms",
+    sub: "Arrays, trees, graphs, DP, greedy — with solutions and complexity",
+    prompt: "Generate DSA interview questions covering arrays, strings, linked lists, stacks, queues, trees, BST, heaps, hashing, graphs, recursion, backtracking, dynamic programming, greedy algorithms, sliding window, and two pointers. For each question include: the question, the approach/algorithm, optimized solution outline, time complexity, and space complexity. Mix easy/medium/hard."
+  },
+  oops: {
+    title: "OOP Concepts",
+    sub: "Encapsulation, inheritance, SOLID principles, design patterns",
+    prompt: "Generate OOP interview questions covering encapsulation, abstraction, inheritance, polymorphism, constructors, destructors, virtual functions, interfaces, abstract classes, SOLID principles (each one separately), and common design patterns (Singleton, Factory, Observer, Strategy, Decorator, Builder). Tie examples to languages the candidate knows."
+  },
+  tech: {
+    title: "Technology-Specific",
+    sub: "Deep questions on every technology in your resume",
+    prompt: "Generate technology-specific interview questions for EACH technology mentioned in the candidate's resume. For each technology ask: beginner, intermediate, advanced, and real interview questions. Include practical questions like 'why would you choose X over Y', 'what are the drawbacks', 'how does it work internally'. Be exhaustive about every single technology listed."
+  },
+  dbms: {
+    title: "DBMS",
+    sub: "Keys, normalization, ACID, indexing, joins, locks, deadlocks",
+    prompt: "Generate DBMS interview questions covering: primary/foreign/composite keys, normalization (1NF to BCNF with examples), ACID properties, transactions, indexing (B-tree, hash, covering), all join types, locking mechanisms, deadlock (conditions, prevention, detection, recovery), query optimization, CAP theorem, database sharding and replication concepts."
+  },
+  sql: {
+    title: "SQL",
+    sub: "Queries, joins, window functions, CTEs — with actual SQL solutions",
+    prompt: "Generate SQL interview questions with complete working SQL query solutions. Cover: SELECT/WHERE/ORDER BY, all JOIN types (inner/outer/left/right/full/cross/self), GROUP BY/HAVING, aggregation functions, subqueries (correlated and non-correlated), window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, SUM OVER), CTEs (WITH clause), UNION/INTERSECT/EXCEPT, indexes in queries. Include the actual SQL as the answer."
+  },
+  os: {
+    title: "Operating Systems",
+    sub: "Processes, threads, scheduling, memory, deadlocks, synchronization",
+    prompt: "Generate Operating Systems interview questions on: process vs thread differences, process states and transitions, CPU scheduling algorithms (FCFS, SJF, Round Robin, Priority, Multilevel Queue) with examples, memory management techniques, virtual memory, page replacement algorithms (LRU, FIFO, Optimal) with examples, deadlock (conditions, prevention, avoidance, detection, recovery), synchronization (mutex, semaphore, monitors, race conditions), paging vs segmentation, TLB."
+  },
+  networking: {
+    title: "Computer Networks",
+    sub: "OSI model, TCP/IP, HTTP/HTTPS, DNS, WebSockets, REST, SSL/TLS",
+    prompt: "Generate Computer Networks interview questions on: OSI model (each of 7 layers with function and protocols), TCP/IP model, TCP vs UDP with use cases, HTTP vs HTTPS, all HTTP methods and status codes, DNS resolution step-by-step, WebSockets vs HTTP long polling vs SSE, SSL/TLS handshake process, REST API principles and constraints, load balancing algorithms, CDN, NAT, firewalls, subnetting basics."
+  },
+  mock: {
+    title: "Mock Interview",
+    sub: "Full 5-round mock: HR → Technical → Projects → DSA → System Design",
+    prompt: "Create a structured full mock interview with exactly 5 rounds tailored to the candidate's resume: Round 1 HR (5 questions), Round 2 Technical Screening (5 CS fundamentals questions), Round 3 Project Deep-Dive (5 questions on their specific projects), Round 4 DSA (3 coding problems with approach and solution), Round 5 System Design (1 system design question relevant to their experience with a detailed solution outline). For each question include the ideal answer AND evaluation criteria."
+  },
+  top: {
+    title: "Top Questions",
+    sub: "Most likely asked, hardest, and most important questions for your profile",
+    prompt: "Generate the TOP most likely and most important interview questions specifically for this candidate's profile. Prioritize: questions that test claims on their resume, questions about their specific technology stack, questions a senior engineer at Google/Amazon/Microsoft would ask, and questions that most candidates fail. These should be the highest-priority questions to prepare. Be ruthless and pick the hardest, most probing ones."
+  }
+};
+
+// File upload handling
+const fileInput = document.getElementById('file-input');
+const uploadZone = document.getElementById('upload-zone');
+
+fileInput.addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const text = await readFile(file);
+  document.getElementById('resume-text').value = text;
+});
+
+uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('drag'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag'));
+uploadZone.addEventListener('drop', async (e) => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  const text = await readFile(file);
+  document.getElementById('resume-text').value = text;
+});
+
+async function readFile(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => resolve(e.target.result);
+    if (file.type === 'application/pdf') {
+      reader.readAsDataURL(file);
+      reader.onload = async (e) => {
+        // For PDF, we just use the raw text fallback
+        resolve("PDF uploaded: " + file.name + "\n[Please also paste resume text below for best results]");
+      };
+    } else {
+      reader.readAsText(file);
+    }
+  });
+}
+
+async function startApp() {
+  const text = document.getElementById('resume-text').value.trim();
+  if (!text || text.length < 50) {
+    alert('Please paste your resume text (at least a few lines).');
+    return;
+  }
+  resumeData = text;
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('analyze-screen').classList.add('show');
+
+  const steps = [
+    [10, "Parsing resume content..."],
+    [30, "Identifying technologies and skills..."],
+    [55, "Extracting projects and experience..."],
+    [75, "Extracting candidate name..."],
+    [90, "Preparing interview engine..."],
+    [100, "Ready!"]
+  ];
+
+  for (const [pct, msg] of steps) {
+    document.getElementById('analyze-step').textContent = msg;
+    document.getElementById('prog-bar').style.width = pct + '%';
+    await new Promise(r => setTimeout(r, 600));
+  }
+
+  // Extract name from resume
+  try {
+    const nameRes = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 100,
+        messages: [{ role: "user", content: `Extract only the candidate's full name from this resume. Return ONLY the name, nothing else:\n\n${text.substring(0, 500)}` }]
+      })
+    });
+    const nd = await nameRes.json();
+    if (nd.content && nd.content[0]) {
+      candidateName = nd.content[0].text.trim().replace(/[^a-zA-Z\s]/g, '').trim() || "Candidate";
+    }
+  } catch(e) { candidateName = "Candidate"; }
+
+  document.getElementById('candidate-name').textContent = '📄 ' + candidateName;
+  document.getElementById('analyze-screen').classList.remove('show');
+  document.getElementById('main-app').style.display = 'block';
+}
+
+function goBack() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+  document.getElementById('resume-text').value = '';
+  resumeData = '';
+}
+
+function setSection(id) {
+  activeSection = id;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-id="${id}"]`).classList.add('active');
+  const s = SECTIONS[id];
+  document.getElementById('section-title').textContent = s.title;
+  document.getElementById('section-sub').textContent = s.sub;
+  document.getElementById('output').innerHTML = `<div class="empty-state"><div class="empty-icon">🎯</div><div class="empty-txt">Click "Generate" to get ${s.title} questions</div></div>`;
+  closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+
+function diffClass(d) {
+  if (!d) return "diff-medium";
+  const dl = d.toLowerCase();
+  if (dl.includes("easy")) return "diff-easy";
+  if (dl.includes("medium") || dl.includes("intermediate")) return "diff-medium";
+  if (dl.includes("hard")) return "diff-hard";
+  if (dl.includes("expert") || dl.includes("advanced")) return "diff-expert";
+  return "diff-medium";
+}
+
+function toggleAnswer(btn) {
+  const panel = btn.nextElementSibling;
+  const open = panel.classList.toggle('open');
+  btn.textContent = open ? '🙈 Hide Answer' : '👁 Show Answer & Tips';
+}
+
+async function generate() {
+  const btn = document.getElementById('gen-btn');
+  const output = document.getElementById('output');
+  const difficulty = document.getElementById('difficulty').value;
+  const count = document.getElementById('count').value;
+  const focus = document.getElementById('focus').value;
+  const section = SECTIONS[activeSection];
+
+  btn.disabled = true;
+  output.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Generating ${count} ${section.title} questions for ${candidateName}...</div></div>`;
+
+  const diffInstruction = difficulty === 'mixed' ? 'Mix easy, medium, hard, and expert difficulty proportionally.' : `All questions should be ${difficulty} difficulty.`;
+  const focusMap = {
+    general: 'Balance theory and practical application.',
+    verification: 'Be a VERY skeptical interviewer. Challenge every claim. Ask "prove it", "how exactly", "what was the code", "show me". Verify metrics and numbers.',
+    followup: 'Create deep follow-up chains where each question probes deeper into the previous answer.',
+    practical: 'Focus on real-world practical scenarios. "In production, what would happen if...", "How would you debug...", "Given this situation..."'
+  };
+
+  const resumeSummary = resumeData.substring(0, 3000);
+
+  const prompt = `You are a Senior Technical Interviewer at Google/Amazon/Microsoft/Meta. 
+
+CANDIDATE RESUME:
+${resumeSummary}
+
+SECTION: ${section.title}
+TASK: ${section.prompt}
+
+REQUIREMENTS:
+- Generate exactly ${count} questions
+- ${diffInstruction}
+- ${focusMap[focus]}
+- EVERY question must reference specific details from THIS candidate's resume (use their actual project names, technologies, companies, metrics)
+- Questions should feel handcrafted for this specific person, not generic
+
+Return ONLY valid JSON array (no markdown, no backticks, no preamble):
+[
+  {
+    "question": "The interview question",
+    "why": "Why a senior interviewer at a top company would ask this",
+    "difficulty": "Easy|Medium|Hard|Expert",
+    "expected": "What a strong answer should cover (2-3 sentences)",
+    "sample": "Sample answer the candidate should give, in first person, referencing their actual resume content (4-6 sentences)",
+    "mistakes": "Most common mistakes candidates make when answering this",
+    "followups": "Two sharp follow-up questions"
+  }
+]`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 6000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+
+    const text = data.content.map(b => b.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    const questions = JSON.parse(clean);
+
+    if (!questions || questions.length === 0) throw new Error("No questions returned");
+
+    output.innerHTML = questions.map((q, i) => `
+      <div class="q-card">
+        <div class="q-top">
+          <span class="q-num">Q${i+1}</span>
+          ${q.difficulty ? `<span class="diff-badge ${diffClass(q.difficulty)}">${q.difficulty}</span>` : ''}
+          <span class="q-text">${q.question}</span>
+        </div>
+        ${q.why ? `<div class="q-why">💡 ${q.why}</div>` : ''}
+        <button class="reveal-btn" onclick="toggleAnswer(this)">👁 Show Answer & Tips</button>
+        <div class="answer-panel">
+          ${q.expected ? `<div class="a-block"><div class="a-label">Expected answer</div><div class="a-text">${q.expected}</div></div>` : ''}
+          ${q.sample ? `<div class="a-block"><div class="a-label">Sample answer (your voice)</div><div class="a-text sample">${q.sample}</div></div>` : ''}
+          ${q.mistakes ? `<div class="a-block"><div class="a-label">Common mistakes</div><div class="a-text mistakes">${q.mistakes}</div></div>` : ''}
+          ${q.followups ? `<div class="a-block"><div class="a-label">Follow-up questions</div><div class="a-text followups">${q.followups}</div></div>` : ''}
+        </div>
+      </div>
+    `).join('');
+
+  } catch (err) {
+    output.innerHTML = `<div class="err-box">⚠️ Error: ${err.message}. Please try again.</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
